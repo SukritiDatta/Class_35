@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock using JS</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+            background: linear-gradient(to right, rgb(68, 86, 255), rgb(128, 225, 255));
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            margin-top: 50px;
+            font-size: 40px;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .clock {
+            margin-top: 40px;
+            font-size: 60px;
+            font-weight: bold;
+            color: antiquewhite;
+            background: rgb(21, 0, 209);
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgb(209, 160, 255);
+            transition: 0.5s;
+        }
+
+        .clock:hover {
+            transform: scale(1.1);
+            background: rgb(139, 139, 255);
+        }
+
+        p {
+            color: palevioletred;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>⏰My Digital Clock⏰</h1>
+    <p>Watch how Javascript updates time every second! 😯😯</p>
+
+    <div id="MyClockDisplay" class="clock"></div>
+
+    <script>
+
+        function showTime() {
+
+            var date = new Date();
+
+            var h = date.getHours();
+            var m = date.getMinutes();
+            var s = date.getSeconds();
+
+            var session = "AM";
+
+            if (h == 0) {
+                h = 12;
+            }
+
+            if (h > 12) {
+                h = h - 12;
+                session = "PM";
+            }
+
+            h = (h < 10) ? "0" + h : h;
+            m = (m < 10) ? "0" + m : m;
+            s = (s < 10) ? "0" + s : s;
+
+            var time = h + ":" + m + ":" + s + " " + session;
+
+            document.getElementById("MyClockDisplay").innerText = time;
+
+            setTimeout(showTime, 1000);
+
+        }
+
+        showTime();
+
+    </script>
+
+</body>
+
+</html>
